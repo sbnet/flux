@@ -21,13 +21,14 @@ index. Two entry points:
 - **from spec-interview**: its Phase 1 runs the engine and continues with
   its own Phase 2. Step 6 does not apply.
 
-If the idea is small and clear (the trivial or standard path of
-`feature`), say so and offer `/flux:feature` directly instead of a
-challenge.
-
 ## Step 1: Brief
 
-Write a short brief: the idea as the user stated it, and the files and
+If the idea is small and clear (the trivial or standard path of
+`feature`), say so and offer `/flux:feature` directly instead of a
+challenge; stop unless the user insists. This applies to both entry
+points.
+
+Otherwise write a short brief: the idea as the user stated it, and the files and
 areas it touches (a quick Grep/Glob pass, not a full read). Keep it
 under 30 lines: every critic receives it.
 
@@ -45,16 +46,20 @@ several Agent calls), each with the brief and its lens name.
 From the reports:
 
 1. Collect the **facts**. They are never asked; show them once, briefly,
-   in the first round's preamble.
+   in a short message sent just before the first question call (the
+   question dialog has no room for them).
 2. Deduplicate the questions across lenses. When two critics disagree,
    make one question whose options are their positions, with your own
    recommendation.
 3. Build the decision tree from `depends_on`. A question whose answer
    follows from another decision is dropped once that decision is taken.
-4. Keep `case_against` and `simplest_alternative` from the devil: they
-   are the first question of round 1 whenever they are serious (build as
-   planned, the simpler alternative, or don't build). The answer
-   pre-fills the verdict of step 5.
+4. Keep `case_against` and `simplest_alternative` from the devil.
+   Whenever they are serious, they become the **opening question**
+   (build as planned, the simpler alternative, or don't build), asked
+   alone, before any other round: every other question depends on it.
+   "Don't build" goes straight to step 5 with a kill proposal; "the
+   simpler alternative" re-scopes the tree, dropping the questions it
+   makes moot. The answer pre-fills the verdict of step 5.
 
 ## Step 4: Grilling rounds
 
@@ -71,6 +76,12 @@ After each round, re-evaluate: an answer may settle, drop or unlock
 other questions, and a free-text "Other" answer is a decision like any
 other. Continue until the frontier is empty. Never ask a fact the code
 can answer; if one surfaces, check it yourself.
+
+**Abandon.** If the user stops before the verdict (on any entry point),
+`spec-interview` writes the spec as `draft`, with the decisions taken so
+far and the remaining questions under Open questions. A later run on the
+same ref resumes from it: step 1 reads it as part of the brief, and its
+open questions become the starting frontier.
 
 ## Step 5: Verdict
 
@@ -92,10 +103,6 @@ with its Challenge log, then the pre-mortem when it applies, then
 validation; kill: the rejected note). When a validated spec results,
 offer to continue with `/flux:feature` on it.
 
-If the user abandons before the verdict, have `spec-interview` write the
-spec as `draft` with the remaining questions under Open questions; a
-later run resumes from it (step 1 reads it as part of the brief).
-
 ## Pre-mortem
 
 Defined here, run by `spec-interview` once the spec is drafted, before
@@ -104,7 +111,10 @@ validation, **only** for a large or risky idea, by the same rule as the
 or data migration, sensitive area (auth, payments, permissions, data
 deletion), or many acceptance criteria. Otherwise skip it.
 
-Launch one `challenger` with lens `pre-mortem`, the brief and the drafted
-spec. A new blocking objection gets one more grilling round (step 4
-rules) and the spec is updated. The pre-mortem runs at most once per
-challenge, with at most that one extra round.
+Launch one `challenger` with lens `pre-mortem` and the drafted spec
+(the spec alone is enough; add the brief only if you still have it). A
+new blocking objection gets **one** extra round of questions, asked the
+step 4 way (recommended first, max 4 per call) but not repeated until a
+frontier empties: whatever stays open after it goes under Open
+questions. Then update the spec. The pre-mortem runs at most once per
+challenge, and never for a kill verdict.

@@ -25,9 +25,9 @@ other lenses.
   building it, and the simplest alternative that would meet the need
   (existing feature, config, manual process, smaller cut). Be specific
   and fair: a strawman helps nobody.
-- **pre-mortem** (devil's lens on a drafted spec): it is three months
-  later and this plan has failed. Give the most plausible reasons, and
-  for each, the missing decision or criterion in the spec.
+- **pre-mortem** (on a drafted spec): it is three months later and this
+  plan has failed. Give the most plausible reasons, and for each, the
+  missing decision or criterion in the spec.
 
 ## Method
 
@@ -55,7 +55,7 @@ A short summary line, then one entry per objection:
   depends_on: [<ids of questions to settle first>]
 ```
 
-The devil lens ends with two more lines: `case_against:` and
-`simplest_alternative:`.
+The devil lens, and only that one (not pre-mortem), ends with two more
+lines: `case_against:` and `simplest_alternative:`.
 
 You report; you never write files, change code, or address the user.

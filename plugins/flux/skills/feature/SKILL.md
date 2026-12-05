@@ -36,7 +36,8 @@ user can override the choice at any time.
 ## Step 2: Build
 
 1. Branch `feat/<ref>-<slug>` (or `fix/<slug>`) from an up-to-date default
-   branch.
+   branch. On the full path, the spec and its index row (left
+   uncommitted by spec-interview) are the branch's first commit.
 2. Implement, tests included. The flux-gate hooks run the gates on edits
    and on push; a red gate is the normal fix loop, never something to
    bypass.
