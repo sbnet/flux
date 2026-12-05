@@ -162,6 +162,7 @@ Full reference with usage, triggers and examples:
 | Skill | One line |
 |---|---|
 | [init](documentation/skills.md#init) | set up flux in a project (config, gates, workflows, contract) |
+| [challenge](documentation/skills.md#challenge) | critic panel + grilling: go / reduce / kill, then a spec |
 | [spec-interview](documentation/skills.md#spec-interview) | in-depth interview → `specs/SPEC-<ref>.md` + index |
 | [gh-issue](documentation/skills.md#gh-issue) | actionable GitHub issue, back-linked to its spec |
 | [feature](documentation/skills.md#feature) | the single entry point: calibrates and drives the full cycle |
@@ -170,11 +171,13 @@ Full reference with usage, triggers and examples:
 | [gh-address-comments](documentation/skills.md#gh-address-comments) | review comments: human triage, autonomous fixes |
 | [duke](documentation/skills.md#duke) | opt-in unattended mode: chains issues through review and merge, stops at the first doubt |
 
-Three subagents complete the toolkit:
+Four subagents complete the toolkit:
 [reviewer](documentation/skills.md#reviewer) (reviews a diff: the local
 branch before a PR when it is risky, or the PR behind `review`),
 [qa](documentation/skills.md#qa) (runs the app, walks the spec's flows,
-quick by default, deep on request), and
+quick by default, deep on request),
+[challenger](documentation/skills.md#challenger) (critiques an idea
+through one lens, behind `challenge`), and
 [comment-triage](documentation/skills.md#comment-triage), which does the
 heavy reading behind `gh-address-comments`.
 

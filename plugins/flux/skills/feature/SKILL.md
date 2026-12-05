@@ -23,13 +23,21 @@ user can override the choice at any time.
   No interview. Generate the GitHub issue directly from the user's
   description (gh-issue conventions); the issue is the contract.
 - **full**: anything non-trivial or ambiguous. Run the spec-interview
-  first; once the spec is validated, create the issue from it
-  automatically (gh-issue conventions), without a separate invocation.
+  first (its interview is the `challenge` panel and grilling); once the
+  spec is validated, create the issue from it automatically (gh-issue
+  conventions), without a separate invocation. If the verdict is kill,
+  stop and report the rejected note: nothing is built. When a spec
+  already covers the subject: `validated` (from an earlier
+  `/flux:challenge`, for instance) skips the interview and creates the
+  issue from it, or reuses the issue already in its frontmatter;
+  `draft` resumes the interview from it; `rejected` is shown to the user,
+  who decides whether to challenge the idea again.
 
 ## Step 2: Build
 
 1. Branch `feat/<ref>-<slug>` (or `fix/<slug>`) from an up-to-date default
-   branch.
+   branch. On the full path, the spec and its index row (left
+   uncommitted by spec-interview) are the branch's first commit.
 2. Implement, tests included. The flux-gate hooks run the gates on edits
    and on push; a red gate is the normal fix loop, never something to
    bypass.

@@ -11,13 +11,14 @@ Where each one sits in the cycle:
 
 ```
 /flux:feature (single entry point, calibrates the path)
-  └→ [spec-interview → gh-issue]  (full path only; standard: auto-issue;
-      trivial: neither)
+  └→ [spec-interview (challenge panel + grilling) → gh-issue]
+      (full path only; standard: auto-issue; trivial: neither)
   └→ implementation + gates → qa / reviewer → gh-pr → CI
   └→ review (/flux:review, run locally, on demand) → triage (human, in-session) → human merge
       └→ post-merge: spec status + branch deletion, automated
 
 init = one-time project setup       review = on demand
+challenge = stress-test an idea on its own, before deciding to build it
 duke = opt-in, chains the whole cycle over the backlog, merge included
 ```
 
@@ -55,8 +56,9 @@ repository. The spec-lifecycle workflow flips a merged PR's linked spec to
 **What.** Interviews you in depth about a feature (implementation, UX,
 business rules, edge cases, tradeoffs), then writes one spec file per
 feature: `specs/SPEC-<ref>.md` with a status frontmatter
-(`draft → validated → implemented`), and maintains the `specs/README.md`
-index.
+(`draft → validated → implemented`, or `rejected` for a killed idea), and
+maintains the `specs/README.md` index. The interview itself is the
+[challenge](#challenge) panel and grilling.
 
 **When.** At the start of any non-trivial feature, before any code.
 Usually launched by the feature skill on its full path; invoke it directly to
@@ -70,6 +72,33 @@ and the skill offers to chain into `/flux:gh-issue`.
 
 ```
 /flux:spec-interview candidate management (CRUD)
+```
+
+## challenge
+
+**What.** Stress-tests an idea before any code. A panel of 2 to 4
+`challenger` subagents runs in parallel, one lens each: the devil's
+advocate always (argues for not building it and for the simplest
+alternative), plus the most relevant among scope, architecture, risk and
+verification. They settle every fact from the code; only decisions reach
+you, in rounds ordered by dependency, each question with a recommended
+answer first. It ends on a verdict you confirm: **go**, **reduce** (the
+cut parts become non-goals) or **kill** (a `rejected` note, nothing
+built). Otherwise `spec-interview` writes the spec with a **Challenge
+log** (each objection, its decision, why). For large or risky ideas, a
+pre-mortem attacks the drafted spec once before you validate it.
+
+**When.** Standalone when you want an idea challenged before deciding to
+build it; a validated spec from it lets `/flux:feature` skip the
+interview. On the full path of `/flux:feature` it runs anyway: it is
+`spec-interview`'s interview. Not worth it for small, clear changes, and
+it says so.
+
+**Produces.** `specs/SPEC-<ref>.md` (`validated` with a Challenge log, or
+`rejected`), updated index.
+
+```
+/flux:challenge let recruiters merge duplicate candidates
 ```
 
 ## gh-issue
@@ -95,10 +124,12 @@ spec implies independent work streams), updated spec frontmatter.
 
 **What.** The single entry point to build anything. Calibrates the path to
 the change and announces it: **trivial** (no spec, no issue), **standard**
-(issue auto-generated from your description), **full** (interview → spec →
-auto-issue). Then drives everything: branch → implementation (tests
-included) → gates → local verification (`qa` when there are user flows;
-`reviewer` per the risk rule) → PR → CI watch-and-fix. Review is on
+(issue auto-generated from your description), **full** (challenge
+interview → spec → auto-issue; stops on a kill verdict, skips the
+interview when a validated spec already exists). Then drives
+everything: branch → implementation (tests included) → gates → local
+verification (`qa` when there are user flows; `reviewer` per the risk
+rule) → PR → CI watch-and-fix. Review is on
 request, never automatic: it tells you how to launch one (`/flux:review`,
 run locally) and runs the triage in the same session if you do. Stops only
 for scope changes, destructive operations, or after 3 failed attempts on
@@ -239,6 +270,16 @@ the happy path only; **deep** also probes unhappy paths (invalid input,
 missing auth, empty states, double submission), triggered by asking for
 it or when the flow touches auth, payments, permissions, or a mutation
 with no automated coverage for its unhappy path.
+
+### challenger
+
+Critiques an idea or a drafted spec through one lens: `scope`,
+`architecture`, `risk`, `verification`, `devil` (the case against, and
+the simplest alternative), or `pre-mortem` (the plan failed, why).
+Read-only: it settles facts from the code with `file:line` evidence and
+turns the rest into questions with options, a recommended answer and
+dependencies. One agent file, the lens passed by the caller. Launched in
+parallel by `challenge`; not invoked directly.
 
 ### comment-triage
 

@@ -27,7 +27,8 @@ hooks enforce them on edits and pushes.
 
 ## Conventions
 
-- Features start from a spec (`specs/SPEC-<ref>.md`, `/spec-interview`)
-  and a GitHub issue (`/gh-issue`) for anything non-trivial.
+- Features start from a spec (`specs/SPEC-<ref>.md`, `/spec-interview`;
+  `/challenge` to stress-test the idea first) and a GitHub issue
+  (`/gh-issue`) for anything non-trivial.
 - Branches: `feat/<ref>-<slug>`, `fix/<slug>`.
 - All committed content (code, comments, commits, PRs, issues) in English.
