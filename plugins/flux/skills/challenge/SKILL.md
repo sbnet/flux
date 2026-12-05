@@ -26,7 +26,7 @@ index. Two entry points:
 If the idea is small and clear (the trivial or standard path of
 `feature`), say so and offer `/flux:feature` directly instead of a
 challenge; stop unless the user insists. This applies to both entry
-points.
+points, but not to a re-challenge (see **Refine**, step 4).
 
 Otherwise write a short brief: the idea as the user stated it, and the files and
 areas it touches (a quick Grep/Glob pass, not a full read). Keep it
@@ -59,7 +59,8 @@ From the reports:
    alone, before any other round: every other question depends on it.
    "Don't build" goes straight to step 5 with a kill proposal; "the
    simpler alternative" re-scopes the tree, dropping the questions it
-   makes moot. The answer pre-fills the verdict of step 5.
+   makes moot. The answer pre-fills the verdict of step 5. A free-text
+   answer here follows **Refine** (step 4).
 
 ## Step 4: Grilling rounds
 
@@ -81,25 +82,40 @@ answer; if one surfaces, check it yourself.
 **Refine.** A free-text answer, on any question including the opening
 one and the verdict, sometimes does not decide within the idea but
 reformulates it: a different mechanism, target or scope. The user may
-also ask to refine the idea at any point. Then ask one question, alone:
-re-challenge the refined idea (recommended when the critics' objections
-no longer target what would be built), or keep the answer as a decision
-in the current run. Never relaunch without that confirmation.
+also ask to refine the idea at any point. Then ask one question, alone,
+with two options: re-challenge the refined idea (recommended when the
+critics' objections no longer target what would be built), or keep the
+answer as a decision in the current run. A free-text answer to that
+question counts as keeping it as a decision. Never relaunch without
+that confirmation. From the third refinement of a run on, recommend
+keeping it as a decision instead: each re-challenge reruns the panel.
 
-On a re-challenge, go back to step 1 with a rewritten brief: the
-refined idea, the decisions taken so far that still hold (they are not
-asked again), and the previous objections in one line each, so the
-critics say whether they still apply. Steps 2 to 5 run again; the lens
-choice may change. The ref stays the same. In the Challenge log, add one
-row per refinement (lens `refine`, the objection or answer that
-prompted it, the refined idea as decision) and keep earlier rows only
-when their decision still holds.
+On a re-challenge, go back to step 1 with a rewritten brief, skipping
+its small-idea check: if the refined idea is now small and clear, say
+so in one line and offer to end the run there rather than redirecting
+to `/flux:feature`, so the decisions so far are not lost. The brief
+holds the refined idea, the decisions carried over, and the previous
+objections in one line each, so the critics say whether they still
+apply. You judge the carry-over: a decision is kept unless the
+refinement contradicts it or makes it moot, and is then not asked
+again; list the kept and the dropped ones in one line in the message
+that announces the panel. Steps 2 to 5 run again and the lens choice
+may change; the opening question, if any, is asked again and its
+earlier answer no longer pre-fills the verdict. The ref stays the same.
+
+In the Challenge log, add one row per refinement: lens `refine`,
+objection = the objection or answer that prompted it (or "user
+request"), decision = the refined idea, why = the user's reason. Keep
+earlier rows only when their decision was carried over.
 
 **Abandon.** If the user stops before the verdict (on any entry point),
 `spec-interview` writes the spec as `draft`, with the decisions taken so
-far and the remaining questions under Open questions. A later run on the
-same ref resumes from it: step 1 reads it as part of the brief, and its
-open questions become the starting frontier.
+far and the remaining questions under Open questions. After a confirmed
+re-challenge, the draft describes the refined idea (Overview and its
+`refine` rows), not the original. A later run on the same ref resumes
+from it: step 1 reads it as part of the brief (the latest `refine` row
+is the current idea), and its open questions become the starting
+frontier.
 
 ## Step 5: Verdict
 
@@ -113,7 +129,9 @@ same question again):
 
 Never apply a verdict the user has not confirmed. A free-text answer
 here that proposes a different idea (typically against a kill) goes
-through **Refine** (step 4) before any output is written.
+through **Refine** (step 4) before any output is written. If the user
+keeps it as a decision, propose the verdict again with that decision
+taken into account.
 
 ## Step 6: Hand over (standalone only)
 

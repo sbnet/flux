@@ -29,7 +29,8 @@ file**, never a single overwritten `SPEC.md`.
 
 Skip this phase when `challenge` invoked you with the decisions in hand.
 If a `draft` spec exists for this ref, resume from it: its open
-questions feed the brief.
+questions feed the brief, and its latest `refine` row, if any, is the
+current idea.
 
 Otherwise run the `challenge` skill's engine (steps 1 to 5: brief,
 critic panel, merge, grilling rounds, verdict, abandon rule included).
@@ -115,7 +116,7 @@ date: [YYYY-MM-DD]
 Omit sections that do not apply; add sections if needed. The Challenge
 log is always kept: one row per objection that reached a decision, plus
 one `refine` row per refinement of the idea (the `challenge` skill's
-step 4).
+Refine rule).
 
 **Rejected note** (kill verdict): same frontmatter with
 `status: rejected`, and only Overview, Challenge log and a `## Verdict`
