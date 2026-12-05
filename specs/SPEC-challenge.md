@@ -1,7 +1,7 @@
 ---
 title: Challenge an idea before building it
 ref: challenge
-status: validated
+status: implemented
 issue: "#20"
 date: 2026-12-05
 ---
