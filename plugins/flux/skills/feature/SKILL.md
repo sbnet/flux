@@ -26,10 +26,12 @@ user can override the choice at any time.
   first (its interview is the `challenge` panel and grilling); once the
   spec is validated, create the issue from it automatically (gh-issue
   conventions), without a separate invocation. If the verdict is kill,
-  stop and report the rejected note: nothing is built. If a spec with
-  `status: validated` already covers the subject (from an earlier
-  `/flux:challenge`, for instance), skip the interview and create the
-  issue from it.
+  stop and report the rejected note: nothing is built. When a spec
+  already covers the subject: `validated` (from an earlier
+  `/flux:challenge`, for instance) skips the interview and creates the
+  issue from it, or reuses the issue already in its frontmatter;
+  `draft` resumes the interview from it; `rejected` is shown to the user,
+  who decides whether to challenge the idea again.
 
 ## Step 2: Build
 

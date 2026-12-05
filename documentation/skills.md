@@ -124,10 +124,10 @@ spec implies independent work streams), updated spec frontmatter.
 
 **What.** The single entry point to build anything. Calibrates the path to
 the change and announces it: **trivial** (no spec, no issue), **standard**
-(issue auto-generated from your description), **full** (challenge interview → spec →
-auto-issue; stops on a kill verdict, skips the interview when a validated
-spec already exists). Then drives everything: branch → implementation (tests
-included) → gates → local verification (`qa` when there are user flows;
+(issue auto-generated from your description), **full** (challenge
+interview → spec → auto-issue; stops on a kill verdict, skips the
+interview when a validated spec already exists). Then drives
+everything: branch → implementation (tests included) → gates → local verification (`qa` when there are user flows;
 `reviewer` per the risk rule) → PR → CI watch-and-fix. Review is on
 request, never automatic: it tells you how to launch one (`/flux:review`,
 run locally) and runs the triage in the same session if you do. Stops only

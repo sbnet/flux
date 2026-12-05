@@ -25,9 +25,14 @@ file**, never a single overwritten `SPEC.md`.
 
 ## Phase 1: Interview
 
-Run the `challenge` skill's steps 1 to 5 (brief, critic panel, merge,
-grilling rounds, verdict). It is the interview: facts come from the
-code, only decisions reach the user, each with a recommended answer.
+Skip this phase when `challenge` invoked you with the decisions in hand.
+If a `draft` spec exists for this ref, resume from it: its open
+questions feed the brief.
+
+Otherwise run the `challenge` skill's engine (steps 1 to 5: brief,
+critic panel, merge, grilling rounds, verdict). It is the interview:
+facts come from the code, only decisions reach the user, each with a
+recommended answer.
 
 By the end, the decisions must cover what the spec needs:
 
@@ -42,8 +47,8 @@ If a gap remains, ask it in one more round. Stop when: implementation
 could start without further clarification, edge cases and tradeoffs are
 documented, acceptance criteria are clear.
 
-On a **kill** verdict, write the rejected note as the `challenge` skill
-describes, update the index, and stop: no Phase 2, no issue.
+On a **kill** verdict, Phase 2 writes the rejected note instead of a
+full spec, and Phase 3 stops after the index: no validation, no issue.
 
 ## Phase 2: Write the spec
 
@@ -104,8 +109,12 @@ date: [YYYY-MM-DD]
 Omit sections that do not apply; add sections if needed. The Challenge
 log is always kept: one row per objection that reached a decision.
 
-Before presenting the spec, run the `challenge` skill's pre-mortem when
-the idea is large or risky (its step 6 rule).
+**Rejected note** (kill verdict): same frontmatter with
+`status: rejected`, and only Overview, Challenge log and a `## Verdict`
+paragraph (why not, and the alternative if one was chosen).
+
+Before presenting a spec for validation, run the `challenge` skill's
+**Pre-mortem** section: you own it, it runs here and nowhere else.
 
 ## Phase 3: Index and next step
 

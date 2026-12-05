@@ -12,13 +12,14 @@ facts from the code and argue against the idea; the user only decides.
 The result is an explicit verdict and, unless killed, a spec that
 `/flux:feature` builds without another interview.
 
-Two entry points:
+One owner per step: this skill runs the interview (steps 1 to 5, the
+**engine**) and defines the pre-mortem; `spec-interview` writes every
+output (spec or rejected note), runs the pre-mortem and maintains the
+index. Two entry points:
 
-- **standalone**: `/flux:challenge <idea>`. Run every step, then hand the
-  writing to `spec-interview` (step 6).
-- **from spec-interview**: its Phase 1 runs steps 1 to 5 here, then
-  writes the spec itself and comes back for step 6 (pre-mortem) before
-  validation.
+- **standalone**: `/flux:challenge <idea>`. Run the engine, then step 6.
+- **from spec-interview**: its Phase 1 runs the engine and continues with
+  its own Phase 2. Step 6 does not apply.
 
 If the idea is small and clear (the trivial or standard path of
 `feature`), say so and offer `/flux:feature` directly instead of a
@@ -52,7 +53,8 @@ From the reports:
    follows from another decision is dropped once that decision is taken.
 4. Keep `case_against` and `simplest_alternative` from the devil: they
    are the first question of round 1 whenever they are serious (build as
-   planned, the simpler alternative, or don't build).
+   planned, the simpler alternative, or don't build). The answer
+   pre-fills the verdict of step 5.
 
 ## Step 4: Grilling rounds
 
@@ -72,7 +74,9 @@ can answer; if one surfaces, check it yourself.
 
 ## Step 5: Verdict
 
-Propose a verdict with its reasons and ask the user to confirm it:
+Propose a verdict with its reasons and ask the user to confirm it (if
+round 1 already settled it, confirm in one line rather than asking the
+same question again):
 
 - **go**: build as decided.
 - **reduce**: build a smaller scope; the cut parts become Non-goals.
@@ -80,33 +84,27 @@ Propose a verdict with its reasons and ask the user to confirm it:
 
 Never apply a verdict the user has not confirmed.
 
-## Step 6: Write, pre-mortem, validate
+## Step 6: Hand over (standalone only)
 
-**go / reduce**: `spec-interview` writes `SPEC-<ref>.md` (its Phases 2
-and 3) from the decisions, including the **Challenge log**: one row per
-objection that reached a decision.
+Invoke `spec-interview` with the decisions in hand: it skips its
+Phase 1 and writes the output for the verdict (go and reduce: the spec
+with its Challenge log, then the pre-mortem when it applies, then
+validation; kill: the rejected note). When a validated spec results,
+offer to continue with `/flux:feature` on it.
 
-```markdown
-## Challenge log
-| # | Lens | Objection | Decision | Why |
-```
+If the user abandons before the verdict, have `spec-interview` write the
+spec as `draft` with the remaining questions under Open questions; a
+later run resumes from it (step 1 reads it as part of the brief).
 
-Then, if the idea is **large or risky** (spans many layers, schema or
-data migration, sensitive area such as auth, payments or data deletion,
-or many acceptance criteria), run the **pre-mortem** once: one
-`challenger` with lens `pre-mortem`, the brief and the drafted spec. A
-new blocking objection gets one more grilling round and the spec is
-updated; nothing more after that. Then present the spec for validation.
+## Pre-mortem
 
-**kill**: write `<specs.dir>/SPEC-<ref>.md` with `status: rejected` and
-only Overview, Challenge log and a `## Verdict` paragraph, add it to the
-index with that status, and stop. Nothing is built, no issue is created.
+Defined here, run by `spec-interview` once the spec is drafted, before
+validation, **only** for a large or risky idea, by the same rule as the
+`reviewer`'s local run: diff likely to span many files or layers, schema
+or data migration, sensitive area (auth, payments, permissions, data
+deletion), or many acceptance criteria. Otherwise skip it.
 
-**Abandoned midway**: write the spec as `draft` with the remaining
-questions under Open questions, so a later run can resume from it.
-
-## Step 7: Next
-
-Standalone, once the spec is validated: offer to continue with
-`/flux:feature` on it. From `feature`, its full path continues by
-itself.
+Launch one `challenger` with lens `pre-mortem`, the brief and the drafted
+spec. A new blocking objection gets one more grilling round (step 4
+rules) and the spec is updated. The pre-mortem runs at most once per
+challenge, with at most that one extra round.

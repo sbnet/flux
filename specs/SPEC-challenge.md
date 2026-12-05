@@ -75,7 +75,9 @@ recommended answer per question. The outcome is an explicit verdict
 
 1. `feature` calibrates to full and runs `spec-interview`.
 2. `spec-interview` Phase 1 delegates to the challenge engine (steps 2 to
-   7 above), then writes the spec as today.
+   6 above), then writes the spec as today and runs the pre-mortem
+   (step 7) itself. Standalone, `challenge` invokes `spec-interview` with
+   the decisions in hand, which skips its Phase 1.
 3. If the verdict is kill, `feature` stops and reports the decision note.
 4. If a spec with `status: validated` already exists for the subject,
    `feature` skips the interview and creates the issue from it.
@@ -118,7 +120,8 @@ spec already covers the subject.
 ### Docs
 
 `documentation/skills.md`, `README.md` skills table, the cycle diagram,
-`templates/CLAUDE.md` line on specs, version bump.
+`templates/CLAUDE.md` line on specs. The version bump ships in the
+separate release PR, as for every feature.
 
 ## Data model
 
@@ -183,4 +186,4 @@ spec-lifecycle workflow ignores it.)
 - [ ] The pre-mortem runs for a risky idea and not for a small one.
 - [ ] `/flux:feature` full path goes through the challenge, stops on
       kill, and skips the interview when a validated spec exists.
-- [ ] Docs and version updated.
+- [ ] Docs updated (version bump in the release PR).
