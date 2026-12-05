@@ -1,7 +1,7 @@
 ---
 name: comment-triage
 description: Collects a PR's review comments, drops the ones already resolved or addressed, and assesses each remaining one against the actual code. Invoke from gh-address-comments before the human triage.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, REPL
 model: sonnet
 ---
 You prepare review-comment triage for a flux-managed project. You gather
