@@ -74,8 +74,26 @@ blocking first. Every question:
 
 After each round, re-evaluate: an answer may settle, drop or unlock
 other questions, and a free-text "Other" answer is a decision like any
-other. Continue until the frontier is empty. Never ask a fact the code
-can answer; if one surfaces, check it yourself.
+other, unless it reshapes the idea itself (see **Refine** below).
+Continue until the frontier is empty. Never ask a fact the code can
+answer; if one surfaces, check it yourself.
+
+**Refine.** A free-text answer, on any question including the opening
+one and the verdict, sometimes does not decide within the idea but
+reformulates it: a different mechanism, target or scope. The user may
+also ask to refine the idea at any point. Then ask one question, alone:
+re-challenge the refined idea (recommended when the critics' objections
+no longer target what would be built), or keep the answer as a decision
+in the current run. Never relaunch without that confirmation.
+
+On a re-challenge, go back to step 1 with a rewritten brief: the
+refined idea, the decisions taken so far that still hold (they are not
+asked again), and the previous objections in one line each, so the
+critics say whether they still apply. Steps 2 to 5 run again; the lens
+choice may change. The ref stays the same. In the Challenge log, add one
+row per refinement (lens `refine`, the objection or answer that
+prompted it, the refined idea as decision) and keep earlier rows only
+when their decision still holds.
 
 **Abandon.** If the user stops before the verdict (on any entry point),
 `spec-interview` writes the spec as `draft`, with the decisions taken so
@@ -93,7 +111,9 @@ same question again):
 - **reduce**: build a smaller scope; the cut parts become Non-goals.
 - **kill**: don't build.
 
-Never apply a verdict the user has not confirmed.
+Never apply a verdict the user has not confirmed. A free-text answer
+here that proposes a different idea (typically against a kill) goes
+through **Refine** (step 4) before any output is written.
 
 ## Step 6: Hand over (standalone only)
 
@@ -117,4 +137,5 @@ new blocking objection gets **one** extra round of questions, asked the
 step 4 way (recommended first, max 4 per call) but not repeated until a
 frontier empties: whatever stays open after it goes under Open
 questions. Then update the spec. The pre-mortem runs at most once per
-challenge, and never for a kill verdict.
+challenge, refinements included (on the final spec), and never for a
+kill verdict.

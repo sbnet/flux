@@ -113,7 +113,9 @@ date: [YYYY-MM-DD]
 ```
 
 Omit sections that do not apply; add sections if needed. The Challenge
-log is always kept: one row per objection that reached a decision.
+log is always kept: one row per objection that reached a decision, plus
+one `refine` row per refinement of the idea (the `challenge` skill's
+step 4).
 
 **Rejected note** (kill verdict): same frontmatter with
 `status: rejected`, and only Overview, Challenge log and a `## Verdict`
