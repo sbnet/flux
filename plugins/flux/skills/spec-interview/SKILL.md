@@ -25,7 +25,11 @@ file**, never a single overwritten `SPEC.md`.
 
 ## Phase 1: Interview
 
-Use `AskUserQuestion`. Dig into the hard parts:
+Run the `challenge` skill's steps 1 to 5 (brief, critic panel, merge,
+grilling rounds, verdict). It is the interview: facts come from the
+code, only decisions reach the user, each with a recommended answer.
+
+By the end, the decisions must cover what the spec needs:
 
 - **Implementation**: stack, data model, APIs, integrations, constraints
 - **UI/UX**: flows, states, edge cases in the interface
@@ -34,12 +38,12 @@ Use `AskUserQuestion`. Dig into the hard parts:
 - **Tradeoffs**: performance vs simplicity, flexibility vs consistency, now vs later
 - **Concerns**: what worries the user, what is uncertain
 
-Do not ask obvious questions. Go straight to the points the user has probably
-not considered. 3 to 6 rounds of questions, grouped by theme (max 4 questions
-per call).
+If a gap remains, ask it in one more round. Stop when: implementation
+could start without further clarification, edge cases and tradeoffs are
+documented, acceptance criteria are clear.
 
-Stop when: implementation could start without further clarification, edge
-cases and tradeoffs are documented, acceptance criteria are clear.
+On a **kill** verdict, write the rejected note as the `challenge` skill
+describes, update the index, and stop: no Phase 2, no issue.
 
 ## Phase 2: Write the spec
 
@@ -49,7 +53,7 @@ Write `<specs.dir>/SPEC-<ref>.md`:
 ---
 title: [Feature name]
 ref: [ref]
-status: draft        # draft | validated | implemented
+status: draft        # draft | validated | implemented | rejected
 issue:               # #N once the issue is created
 date: [YYYY-MM-DD]
 ---
@@ -87,6 +91,9 @@ date: [YYYY-MM-DD]
 ## Technical decisions & tradeoffs
 | Decision | Choice | Rationale |
 
+## Challenge log
+| # | Lens | Objection | Decision | Why |
+
 ## Open questions
 - [ ] …
 
@@ -94,7 +101,11 @@ date: [YYYY-MM-DD]
 - [ ] …
 ```
 
-Omit sections that do not apply; add sections if needed.
+Omit sections that do not apply; add sections if needed. The Challenge
+log is always kept: one row per objection that reached a decision.
+
+Before presenting the spec, run the `challenge` skill's pre-mortem when
+the idea is large or risky (its step 6 rule).
 
 ## Phase 3: Index and next step
 
@@ -103,4 +114,5 @@ Omit sections that do not apply; add sections if needed.
 2. Tell the user where the file is and what remains open.
 3. When the user validates the spec: set `status: validated`, then offer to
    chain into `/gh-issue` to create the linked GitHub issue.
-   `status: implemented` is set when the corresponding PR is merged.
+   `status: implemented` is set when the corresponding PR is merged;
+   `status: rejected` marks a killed idea and never changes.

@@ -23,8 +23,13 @@ user can override the choice at any time.
   No interview. Generate the GitHub issue directly from the user's
   description (gh-issue conventions); the issue is the contract.
 - **full**: anything non-trivial or ambiguous. Run the spec-interview
-  first; once the spec is validated, create the issue from it
-  automatically (gh-issue conventions), without a separate invocation.
+  first (its interview is the `challenge` panel and grilling); once the
+  spec is validated, create the issue from it automatically (gh-issue
+  conventions), without a separate invocation. If the verdict is kill,
+  stop and report the rejected note: nothing is built. If a spec with
+  `status: validated` already covers the subject (from an earlier
+  `/flux:challenge`, for instance), skip the interview and create the
+  issue from it.
 
 ## Step 2: Build
 
