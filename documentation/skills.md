@@ -88,6 +88,14 @@ built). Otherwise `spec-interview` writes the spec with a **Challenge
 log** (each objection, its decision, why). For large or risky ideas, a
 pre-mortem attacks the drafted spec once before you validate it.
 
+**Refining.** When you answer a question with "Other" and your text
+reshapes the idea rather than deciding within it (a different mechanism,
+target or scope, often against the opening question or a kill), the
+skill offers to re-challenge the refined idea. On your confirmation the
+panel runs again on a rewritten brief: decisions that still hold are not
+asked again, and the Challenge log records the refinement. You can also
+ask to refine at any point.
+
 **When.** Standalone when you want an idea challenged before deciding to
 build it; a validated spec from it lets `/flux:feature` skip the
 interview. On the full path of `/flux:feature` it runs anyway: it is
